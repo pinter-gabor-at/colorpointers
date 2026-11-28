@@ -13,7 +13,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -70,12 +69,12 @@ public class ArrowMarkBlock extends Block {
 	}
 
 	@Override
-	protected void spawnDestroyParticles(
+	public void spawnDestroyParticles(
 		final @NonNull Level level,
-		final @NonNull Player player,
 		final @NonNull BlockPos pos,
 		final @NonNull BlockState state
 	) {
+		super.spawnDestroyParticles(level, pos, state);
 		if (!level.isClientSide()) {
 			level.playSound(null, pos,
 				SoundEvents.MOSS_CARPET_BREAK, SoundSource.BLOCKS,
