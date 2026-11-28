@@ -26,7 +26,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 public final class ModModelGenerator {
 	private final BlockModelGenerators generator;
 
-	public ModModelGenerator(BlockModelGenerators generator) {
+	public ModModelGenerator(final @NonNull BlockModelGenerators generator) {
 		this.generator = generator;
 	}
 
@@ -37,7 +37,7 @@ public final class ModModelGenerator {
 	 * @param modelId block model *.json file name.
 	 */
 	public static void registerFlatNormal(
-		PropertyDispatch.@NonNull C2<MultiVariant, Direction, BlockRegion> map,
+		final PropertyDispatch.@NonNull C2<MultiVariant, Direction, BlockRegion> map,
 		final @NonNull BlockRegion orientation,
 		final @NonNull Identifier modelId
 	) {
@@ -69,7 +69,7 @@ public final class ModModelGenerator {
 	 * @param modelId block model *.json file name.
 	 */
 	public static void registerFlatFlipped(
-		PropertyDispatch.@NonNull C2<MultiVariant, Direction, BlockRegion> map,
+		final PropertyDispatch.@NonNull C2<MultiVariant, Direction, BlockRegion> map,
 		final @NonNull BlockRegion orientation,
 		final @NonNull Identifier modelId
 	) {
@@ -160,7 +160,7 @@ public final class ModModelGenerator {
 	 * Generate models and blockstates for a thin,
 	 * flat model that has 6 directions and 9 orientations.
 	 */
-	public void registerFlat9Direction(Block block) {
+	public void registerFlat9Direction(final @NonNull Block block) {
 		generator.blockStateOutput.accept(MultiVariantGenerator
 			.dispatch(block).with(createFlat9Direction(block)));
 	}

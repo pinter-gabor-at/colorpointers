@@ -8,26 +8,27 @@ import java.util.Set;
 import eu.pintergabor.colorpointers.blocks.ArrowMarkBlock;
 import eu.pintergabor.colorpointers.items.ArrowMarkItem;
 import eu.pintergabor.colorpointers.main.Main;
-import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Unmodifiable;
+import org.jspecify.annotations.NonNull;
 
-import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.BlockLootSubProvider;
+import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.Block;
 
 
 public final class ModBlockLootTableGenerator extends BlockLootSubProvider {
 
-	public ModBlockLootTableGenerator(HolderLookup.Provider lookupProvider) {
-		super(Set.of(), FeatureFlags.DEFAULT_FLAGS, lookupProvider);
+	public ModBlockLootTableGenerator(final LootTableSubProvider.@NonNull Context output) {
+		super(Set.of(), FeatureFlags.DEFAULT_FLAGS, output);
 	}
 
 	/**
 	 * NeoForge requires it.
 	 */
 	@Override
-	@NotNull
-	protected Iterable<Block> getKnownBlocks() {
+	@NonNull
+	protected @Unmodifiable Iterable<Block> getKnownBlocks() {
 		return Main.BLOCKS.getEntries()
 			.stream()
 			.map(e -> (Block) e.get())

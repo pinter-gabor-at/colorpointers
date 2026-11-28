@@ -48,7 +48,7 @@ public class ArrowMarkVariant {
 				.sound(SoundType.MOSS_CARPET)
 				.lightLevel(_ -> arrowMarkBlockLumi)
 				.emissiveRendering(_ -> true)
-				.pushReaction(PushReaction.DESTROY));
+				.pushReaction(PushReaction.POPPED));
 		// Item.
 		item = Main.ITEMS.registerItem(
 			name, props ->

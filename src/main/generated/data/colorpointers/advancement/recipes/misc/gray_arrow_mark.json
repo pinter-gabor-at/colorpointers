@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "colorpointers:gray_arrow_mark"
+        "recipes": "colorpointers:gray_arrow_mark"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
