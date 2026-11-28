@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "colorpointers:brown_arrow_mark_dye"
+        "recipes": "colorpointers:brown_arrow_mark_dye"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
